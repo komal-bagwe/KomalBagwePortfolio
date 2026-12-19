@@ -82,43 +82,94 @@ import {
   
   const experiences = [
     {
-      company: 'New York University',
-      title: 'Course Assistant — Agile Software Development & DevOps',
-      duration: 'Sept 2025 - Present',
+      company: 'NYU Langone Health',
+      title: 'Software Engineer (AI Research)',
+      duration: 'Sep 2026 - Present',
       responsibilities: [
-        'Support 190+ students in MERN Stack development and DevOps (Docker, DigitalOcean, CI/CD); guide student teams through Agile/Scrum workflows, from design in Figma to sprint planning and user story management using GitHub Projects.',
-        'Manage a team of 3 graders and 2 tutors to ensure consistent and timely academic support.',
-        'Created a bash script to automate repository insights for grading — scans student repos to generate reports on PR stats, commit history, and individual contributor metrics.',
+        'Built the data pipeline for a tuberculosis chest X-ray classification project, cleaning and standardizing the Shenzhen and Kaggle TB datasets, aligning labels and metadata with images, removing duplicate images, and mapping fields to a shared data dictionary across public and private sources.',
+        'Built image preprocessing for chest X-rays ahead of model training.',
+        'Working on a multi-class model that classifies chest X-rays as active TB, healed TB, other chest disease, or no abnormality, going beyond binary normal vs. TB.',
+        'Drafted an ESCMID conference abstract from the dataset analysis and contributing to a paper on population bias in TB imaging datasets.',
+      ],
+    },
+    {
+      company: 'New York University',
+      title: 'Course Assistant, Agile Software Development & DevOps',
+      duration: 'Sep 2025 - May 2026',
+      responsibilities: [
+        'Supported 190+ students in MERN stack development and DevOps (Docker, DigitalOcean, CI/CD), and guided student teams through Agile/Scrum workflows from Figma designs to sprint planning and user stories in GitHub Projects.',
+        'Managed a team of 3 graders and 2 tutors to keep academic support consistent and on time.',
+        'Built a Bash script that scans student repos and reports PR stats, commit history, and per-contributor activity for grading.',
       ],
     },
     {
       company: 'Accenture',
-      title: 'Software Engineer II',
+      title: 'Senior Software Engineer',
       duration: 'Dec 2021 - Aug 2024',
       responsibilities: [
-        'Redesigned a single-consumer ActiveMQ queue handling 20+ notification triggers into a configurable multi-consumer setup with message id % n routing and DLQ fault tolerance, cutting per-consumer queue load to ~1/n and scaling processing throughput with consumer count',
-        'Built a scheduled Java/Spring Boot job that synced admin portal changes, such as store settings and drug details, into the Enterprise Pharmacy System (EPS).',
-        'Acted as tech lead for an 8-engineer team during a leadership gap, leading sprint refinement, design reviews, and stakeholder coorination.',
-        'As Lead Designer for pharmacy features, analyzed existing workflows, authored design specs in Confluence, guided QA on test cases, and reviewed developer\'s code through delivery.',
-        'Designed and implemented patient card detail flow from EPR into the existing Java/Spring Boot EPS microservice, writing JUnit tests for the changes, resolving identity-mismatch rejections and eliminating manual pharmacist intervention on Medi-Cal claims',
-        'Maintained Jenkins pipelines for Java/Spring Boot services, automating builds and deployments.'
+        'Redesigned a single-consumer ActiveMQ queue handling 20+ notification triggers into a configurable multi-consumer setup with message_id % n routing and a dead-letter queue, spreading load evenly so throughput scales with consumer count.',
+        'Built the data-mapping layer for a Java/Spring Boot sync service that kept 100K+ reference records, such as store settings and drug data, consistent between an admin console and the Enterprise Pharmacy System (EPS).',
+        'Added patient card details to the claims flow in the Spring Boot EPS microservice, with JUnit tests, fixing identity-mismatch rejections and removing a manual pharmacist step on Medi-Cal claims.',
+        'Led end-to-end design for pharmacy features by clarifying user stories with product managers, writing design specs in Confluence, reviewing code, and guiding QA through delivery.',
+        'Built React UI for pharmacy staff, including patient tables and tooltips, and new AngularJS modules in TypeScript.',
+        'Containerized Spring Boot services with Docker and deployed them on Kubernetes with rolling updates, automated through Jenkins pipelines.',
       ],
     },
     {
       company: 'Accenture',
-      title: 'Software Engineer',
+      title: 'Software Engineer, Associate Software Engineer',
       duration: 'Aug 2019 - Nov 2021',
       responsibilities: [
-        'Wrote Spring Data JPA/Hibernate (JPQL) queries for pharmacy services and queried the Oracle database to trace data issues during defect analysis.',
-        'Performed root-cause analysis on stale delivery-date notifications and implemented pickup-type-aware promise-time calculations across 3 notification triggers to ensure accurate order completion times',
-        'Built a Splunk dashboard with parameterized inputs (pub-sub, file name, date) to isolate failed transfers from high-volume logs,cutting investigation time ~90%',
-        'Wrote automated Selenium scripts for existing test cases across 3 web pages, automating 100% of their test cases.',
-        'Served as DRI on production support for high-volume transaction modules, owning incident monitoring, root-cause investigation, and resolution to maintain service availability.',
+        'Owned production support for a financial services client\'s high-volume transaction modules, handling incident monitoring, root-cause analysis, resolution, and incident write-ups.',
+        'Built a Splunk dashboard with parameterized inputs (pub-sub, file name, date) to isolate failed transfers in high-volume logs, replacing manual log searches during incidents.',
+        'Traced stale delivery-date notifications to their root cause and implemented pickup-type-aware promise-time calculations across 3 notification triggers.',
+        'Implemented OAuth2/JWT authentication for external vendor API integrations.',
+        'Automated regression test cases across web pages with Selenium and wrote Cucumber BDD tests and JUnit unit tests.',
       ],
     },
   ];
   
   const projects = [
+
+    {
+      category: 'Distributed Systems',
+      items: [
+        {
+          title: 'Multi-Node WebRTC Video Interview Platform with AI Proctoring',
+          image: meeting,
+          description: [
+            'Built a WebRTC signaling layer with FastAPI and WebSockets, running as two stateless instances that coordinate through Redis Pub/Sub. Each instance subscribes only to channels for its own connected clients.',
+            'Added a local routing shortcut: if both peers sit on the same instance, messages skip Redis entirely. Set up STUN plus a coturn TURN server for NAT traversal, and packaged the full stack (Redis, 2 signaling servers, coturn, Nginx) in Docker Compose so it runs with one command.',
+            'Implemented proctoring in the browser with MediaPipe: no-face and multi-face detection, gaze-away tracking from iris landmarks, and tab-switch detection via the Visibility API. Video never leaves the candidate\'s machine.',
+            'Sent warnings over a peer-to-peer WebRTC data channel instead of the signaling servers. Candidates see the first 2 warnings; interviewers see all of them.',
+          ],
+          techStack: 'Python, FastAPI, WebSockets, Redis Pub/Sub, WebRTC, MediaPipe, Docker Compose, Nginx, coturn',
+          github: 'https://github.com/komal-bagwe/webrtc-scaled-signaling-video-call',
+        },
+        {
+          title: 'Real-Time Crypto Alert System',
+          image: stock,
+          description: [
+            'Decoupled event-driven architecture: a worker microservice polls CoinGecko prices and publishes to Redis Pub/Sub, keeping the web server lightweight and independently fault-tolerant.',
+            'Targeted WebSocket alerts via Socket.io — only the specific user whose price target is hit receives a notification.',
+            'Redis Sorted Sets (ZSET) enable O(log N) alert lookups across concurrent users.',
+            'Live Chart.js dashboard renders real-time price charts without page refreshes.',
+          ],
+          techStack: 'Node.js, Express, Socket.io, Redis (Pub/Sub + ZSET), Chart.js, CoinGecko API',
+          github: 'https://github.com/komal-bagwe/crypto-alert-system',
+        },
+        {
+          title: 'Distributed Rate Limiter',
+          image: ratelimiter,
+          description: [
+            'Rate-limiting service in Go implementing 4 core algorithms: Token Bucket, Fixed Window, Sliding Window Log, and Sliding Window Counter.',
+            'Redis-backed for distributed consistency — rate limit state is shared across multiple service replicas.',
+          ],
+          techStack: 'Go, Redis, Docker, Docker Compose',
+          github: 'https://github.com/komal-bagwe/go-rate-limiter',
+        },
+      ],
+    },
     {
       category: 'Full Stack',
       items: [
@@ -133,19 +184,7 @@ import {
           ],
           techStack: 'React, TypeScript, Java, Spring Boot, Python, FastAPI, PostgreSQL, JWT, OAuth2, Docker, Kubernetes',
           github: 'https://github.com/komal-bagwe/TraceMyData',
-        },
-        {
-          title: 'WelcomeHome',
-          image: ngo,
-          description: [
-            'Web app for an NGO to manage donors, inventory, and role-based workflows for admins and volunteers.',
-            'Designed a normalized MySQL schema ensuring ACID compliance and referential integrity.',
-            'Implemented complex SQL joins for inventory search and task retrieval.',
-            'Secured with Spring Security for role-based access control across admin and volunteer roles.',
-          ],
-          techStack: 'Java, Spring Boot, Spring Security, MySQL, ReactJS, CSS',
-          github: 'https://github.com/komal-bagwe/WelcomeHome',
-        },
+        }
       ],
     },
     {
@@ -187,6 +226,18 @@ import {
           techStack: 'Python, RAG, LLM Agents, Vector Databases, Prompt Engineering, Streamlit',
           github: 'https://github.com/komal-bagwe/ad-buying-agent',
         },
+                {
+          title: 'SlotGuard',
+          image: meeting,
+          description: [
+            'Booking layer between a healthcare voice agent and the EHR, so appointments get written safely even when callers race, retries happen, or the EHR is slow.',
+            'Atomic Redis slot holds let exactly one of many concurrent callers win a slot, and each hold token doubles as an idempotency key in Postgres and the FHIR write, so retries never create duplicate appointments.',
+            'Bookings are queued in Postgres and written to a HAPI FHIR EHR by a background worker that retries timeouts, 5xx and 429s with exponential backoff and sends bad data and slot conflicts to a dead-letter queue.',
+            'Stateless MCP server exposes 8 tools so Claude can act as a clinic receptionist, with sessions and holds in Redis so the server can restart mid-call without losing anything.',
+          ],
+          techStack: 'Python, FastAPI, Redis, PostgreSQL, FHIR (HAPI), MCP, Claude, Docker Compose',
+          github: 'https://github.com/komal-bagwe/SlotGuard',
+        },
 
       ],
     },
@@ -218,45 +269,7 @@ import {
         },
       ],
     },
-    {
-      category: 'Distributed Systems',
-      items: [
-        {
-          title: 'Multi-Node WebRTC Video Interview Platform with AI Proctoring',
-          image: meeting,
-          description: [
-            'Built a WebRTC signaling layer with FastAPI and WebSockets, running as two stateless instances that coordinate through Redis Pub/Sub. Each instance subscribes only to channels for its own connected clients.',
-            'Added a local routing shortcut: if both peers sit on the same instance, messages skip Redis entirely. Set up STUN plus a coturn TURN server for NAT traversal, and packaged the full stack (Redis, 2 signaling servers, coturn, Nginx) in Docker Compose so it runs with one command.',
-            'Implemented proctoring in the browser with MediaPipe: no-face and multi-face detection, gaze-away tracking from iris landmarks, and tab-switch detection via the Visibility API. Video never leaves the candidate\'s machine.',
-            'Sent warnings over a peer-to-peer WebRTC data channel instead of the signaling servers. Candidates see the first 2 warnings; interviewers see all of them.',
-          ],
-          techStack: 'Python, FastAPI, WebSockets, Redis Pub/Sub, WebRTC, MediaPipe, Docker Compose, Nginx, coturn',
-          github: 'https://github.com/komal-bagwe/webrtc-scaled-signaling-video-call',
-        },
-        {
-          title: 'Real-Time Crypto Alert System',
-          image: stock,
-          description: [
-            'Decoupled event-driven architecture: a worker microservice polls CoinGecko prices and publishes to Redis Pub/Sub, keeping the web server lightweight and independently fault-tolerant.',
-            'Targeted WebSocket alerts via Socket.io — only the specific user whose price target is hit receives a notification.',
-            'Redis Sorted Sets (ZSET) enable O(log N) alert lookups across thousands of concurrent users.',
-            'Live Chart.js dashboard renders real-time price charts without page refreshes.',
-          ],
-          techStack: 'Node.js, Express, Socket.io, Redis (Pub/Sub + ZSET), Chart.js, CoinGecko API',
-          github: 'https://github.com/komal-bagwe/crypto-alert-system',
-        },
-        {
-          title: 'Distributed Rate Limiter',
-          image: ratelimiter,
-          description: [
-            'High-performance rate-limiting service in Go implementing 4 core algorithms: Token Bucket, Fixed Window, Sliding Window Log, and Sliding Window Counter.',
-            'Redis-backed for distributed consistency — rate limit state is shared across multiple service replicas.',
-          ],
-          techStack: 'Go, Redis, Docker, Docker Compose',
-          github: 'https://github.com/komal-bagwe/go-rate-limiter',
-        },
-      ],
-    },
+    
   ];
   
   

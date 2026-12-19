@@ -74,8 +74,8 @@ const Hero = () => {
 
           {/* Bio */}
           <p className="text-gray-400 text-base leading-relaxed">
-            I'm a backend engineer with 5 years of experience at Accenture, building production systems for healthcare and finance clients. I hold an M.S. in Computer Science from NYU and work primarily in Java/Spring Boot and Python/FastAPI, with Go as an emerging focus.  I build distributed systems, real-time video infrastructure, and RAG + AI agent projects. </p>
-
+           Hi, I'm Komal, a software engineer in New York with 5 years of experience across backend, frontend, and distributed systems. At Accenture I worked on the pharmacy platform for a large US healthcare system. I then did my M.S. in Computer Science at NYU, where I studied and built projects with AI. I'm now a Software Engineer (AI Research) at NYU Langone, working on data and image processing for an AI project.
+          </p>
           {/* Social icons */}
           <div className="flex gap-5 items-center mt-1">
             {[
@@ -93,7 +93,7 @@ const Hero = () => {
           {/* CTAs */}
           <div className="flex flex-wrap gap-3 mt-1">
             <a
-              href="https://drive.google.com/file/d/1yqG5nB8N5fzIvQuNqNkyuVxTO7q9UKHb/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1tbx-gh1fxFSobpeuxUXiXH65nEerC7HC/view?usp=sharing"
               target="_blank" rel="noopener noreferrer"
               className="px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-black font-semibold rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-cyan-500/30 hover:-translate-y-0.5 transform text-sm tracking-wide"
             >
